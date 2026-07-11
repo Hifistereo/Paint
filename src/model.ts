@@ -1,6 +1,8 @@
 export type ToolMode = 'paint' | 'erase';
 export type BrushKind = 'solid' | 'marker' | 'soft' | 'fog' | 'watercolor' | 'crayon';
-export type StickerKind = 'sun' | 'cloud' | 'star' | 'heart' | 'tree' | 'car' | 'cat' | 'dog';
+export type StickerKind = 'sun' | 'cloud' | 'star' | 'heart' | 'tree' | 'car' | 'cat' | 'dog' |
+  'asset-alien' | 'asset-car' | 'asset-cat' | 'asset-dino' | 'asset-dog' |
+  'asset-island' | 'asset-mountain' | 'asset-plane' | 'asset-santa' | 'asset-train';
 export type BackgroundId = 'blank' | 'animal' | 'car' | 'house' | 'flower' | 'dinosaur' | 'friend';
 
 export interface Point { x: number; y: number }

@@ -8,6 +8,7 @@ interface Props {
   mode: 'paint' | 'erase';
   colour: string;
   brush: BrushKind;
+  assetRevision: number;
   pendingSticker: StickerKind | null;
   onStickerPlaced: () => void;
   onCommit: (next: ArtworkScene) => void;
@@ -16,7 +17,7 @@ interface Props {
 
 const id = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
-export default function DrawingSurface({ scene, mode, colour, brush, pendingSticker, onStickerPlaced, onCommit, onSound }: Props) {
+export default function DrawingSurface({ scene, mode, colour, brush, assetRevision, pendingSticker, onStickerPlaced, onCommit, onSound }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLCanvasElement>(null); const paintRef = useRef<HTMLCanvasElement>(null); const stickerRef = useRef<HTMLCanvasElement>(null); const liveRef = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ w: 1, h: 1, dpr: 1 });
@@ -37,7 +38,7 @@ export default function DrawingSurface({ scene, mode, colour, brush, pendingStic
     drawBackground(bgRef.current!.getContext('2d')!,scene.backgroundId,size.w,size.h);
     renderPaint(paintRef.current!.getContext('2d')!,scene,size.w,size.h);
     renderStickers(stickerRef.current!.getContext('2d')!,scene,size.w,size.h,selected);
-  }, [size, scene, selected]);
+  }, [size, scene, selected, assetRevision]);
 
   const clearLive = () => liveRef.current?.getContext('2d')?.clearRect(0,0,size.w,size.h);
   const normalized = useCallback((e: PointerEvent) => canvasPoint(wrapRef.current!,e.clientX,e.clientY),[]);

@@ -85,6 +85,16 @@
   pointer-events: none;
 }
 
+.choice-grid img {
+  display: block;
+  width: 92px;
+  height: 92px;
+  max-width: 100%;
+  margin: auto;
+  border-radius: 15px;
+  object-fit: contain;
+}
+
 @media(max-width: 540px) {
   .brush-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
   .brush-grid button { min-height: 112px; }

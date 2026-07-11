@@ -14,6 +14,12 @@ describe('child controls', () => {
     fireEvent.click(screen.getByLabelText('Choose a sticker'));fireEvent.click(screen.getByLabelText('Star'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();expect(screen.getByText('Tap the paper!')).toBeInTheDocument();
   });
+  it('includes the imported image assets in the sticker choices', async () => {
+    render(<App/>);await waitFor(()=>screen.getByLabelText('Drawing canvas'));
+    fireEvent.click(screen.getByLabelText('Choose a sticker'));
+    expect(screen.getByLabelText('Alien spaceship').querySelector('img')).toBeInTheDocument();
+    expect(screen.getByLabelText('Train').querySelector('img')).toBeInTheDocument();
+  });
   it('switches brushes and remembers the choice after using the eraser', async () => {
     render(<App/>);await waitFor(()=>screen.getByLabelText('Drawing canvas'));
     fireEvent.click(screen.getByLabelText('Paint brush'));

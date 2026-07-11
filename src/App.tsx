@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import DrawingSurface from './DrawingSurface';
 import HoldButton from './HoldButton';
-import { BACKGROUNDS, STICKERS } from './art';
+import { BACKGROUNDS, preloadStickerAssets, STICKERS } from './art';
 import { ArtworkScene, BackgroundId, BrushKind, cloneScene, makeBlankScene, StickerKind } from './model';
 import { loadScene, saveScene } from './persistence';
 import { renderComposition } from './rendering';
@@ -20,12 +20,14 @@ const BUILD_NUMBER=import.meta.env.VITE_APP_BUILD||'dev';
 
 export default function App(){
   const [scene,setScene]=useState<ArtworkScene>(makeBlankScene()); const [ready,setReady]=useState(false);
+  const [stickerAssetsReady,setStickerAssetsReady]=useState(false);
   const [colour,setColour]=useState('#2878e8'); const [mode,setMode]=useState<'paint'|'erase'>('paint');
   const [brush,setBrush]=useState<BrushKind>('solid');
   const [sheet,setSheet]=useState<'brushes'|'stickers'|'pictures'|'parent'|null>(null); const [pending,setPending]=useState<StickerKind|null>(null);
   const history=useRef<ArtworkScene[]>([]); const audio=useRef<AudioContext|undefined>(undefined);
 
   useEffect(()=>{loadScene().then(s=>{setScene(s);setReady(true);});},[]);
+  useEffect(()=>{void preloadStickerAssets().then(()=>setStickerAssetsReady(true));},[]);
   useEffect(()=>{if(!ready)return;const timer=window.setTimeout(()=>void saveScene(scene),300);return()=>clearTimeout(timer);},[scene,ready]);
   const commit=useCallback((next:ArtworkScene)=>{setScene(current=>{history.current=[...history.current.slice(-29),cloneScene(current)];return next;});},[]);
   const undo=()=>{const previous=history.current.pop();if(previous)setScene(previous);};
@@ -35,7 +37,7 @@ export default function App(){
   const clearArtwork=()=>{commit({...scene,strokes:[],stickers:[]});setSheet(null);};
   const clearCanvas=()=>{commit({...scene,backgroundId:'blank',strokes:[],stickers:[]});setPending(null);setMode('paint');setSheet(null);sound();};
   const newBlank=()=>{history.current=[];setScene(makeBlankScene(scene.preferences.sound));setSheet(null);};
-  const exportPng=()=>{const c=document.createElement('canvas');c.width=scene.logicalWidth;c.height=scene.logicalHeight;renderComposition(c.getContext('2d')!,scene,c.width,c.height);const a=document.createElement('a');a.download='little-fingers-painting.png';a.href=c.toDataURL('image/png');a.click();};
+  const exportPng=async()=>{await preloadStickerAssets();const c=document.createElement('canvas');c.width=scene.logicalWidth;c.height=scene.logicalHeight;renderComposition(c.getContext('2d')!,scene,c.width,c.height);const a=document.createElement('a');a.download='little-fingers-painting.png';a.href=c.toDataURL('image/png');a.click();};
   if(!ready)return <main className="loading" aria-label="Loading"><span>🎨</span></main>;
 
   return <main className="app-shell">
@@ -56,7 +58,7 @@ export default function App(){
         <button className="tool-button" aria-label="Clear canvas" onClick={clearCanvas}>🗑️</button>
         <button className="tool-button" disabled={!history.current.length} aria-label="Undo last action" onClick={undo}>↶</button>
       </aside>
-      <DrawingSurface scene={scene} mode={mode} colour={colour} brush={brush} pendingSticker={pending} onStickerPlaced={()=>setPending(null)} onCommit={commit} onSound={sound}/>
+      <DrawingSurface scene={scene} mode={mode} colour={colour} brush={brush} assetRevision={stickerAssetsReady?1:0} pendingSticker={pending} onStickerPlaced={()=>setPending(null)} onCommit={commit} onSound={sound}/>
     </section>
     <nav className="palette" aria-label="Paint colours">
       {COLOURS.map(([c,name])=><button key={c} className={`colour ${colour===c&&mode==='paint'?'selected':''}`} style={{'--swatch':c} as React.CSSProperties} aria-label={name} aria-pressed={colour===c&&mode==='paint'} onClick={()=>chooseColour(c)}/>) }
@@ -67,7 +69,7 @@ export default function App(){
       <section className="sheet" role="dialog" aria-modal="true" aria-label={sheet==='brushes'?'Choose a brush':sheet==='stickers'?'Choose a sticker':sheet==='pictures'?'Choose a picture':'Grown-up controls'}>
         <div className="sheet-title"><h2>{sheet==='brushes'?'Pick a brush':sheet==='stickers'?'Pick a sticker':sheet==='pictures'?'Pick a picture':'Grown-ups'}</h2><button className="close" aria-label="Close" onClick={()=>setSheet(null)}>×</button></div>
         {sheet==='brushes'&&<div className="brush-grid">{BRUSHES.map(item=><button key={item.kind} className={brush===item.kind?'chosen':''} aria-label={item.label} aria-pressed={brush===item.kind} onClick={()=>{setBrush(item.kind);setMode('paint');setPending(null);setSheet(null);sound();}}><span className={`brush-preview ${item.kind}`} aria-hidden="true"><i/></span><b>{item.label}</b></button>)}</div>}
-        {sheet==='stickers'&&<div className="choice-grid">{STICKERS.map(s=><button key={s.kind} aria-label={s.label} onClick={()=>{setPending(s.kind);setMode('paint');setSheet(null);}}><span>{s.emoji}</span></button>)}</div>}
+        {sheet==='stickers'&&<div className="choice-grid">{STICKERS.map(s=><button key={s.kind} aria-label={s.label} onClick={()=>{setPending(s.kind);setMode('paint');setSheet(null);}}><span>{s.image?<img src={s.image} alt=""/>:s.emoji}</span></button>)}</div>}
         {sheet==='pictures'&&<div className="choice-grid pictures">{BACKGROUNDS.map(b=><button key={b.id} className={scene.backgroundId===b.id?'chosen':''} aria-label={b.label} onClick={()=>chooseBackground(b.id)}><span>{b.emoji}</span></button>)}</div>}
         {sheet==='parent'&&<div className="parent-grid">
           <button onClick={newBlank}><span>📄</span>New blank</button><button onClick={()=>setSheet('pictures')}><span>🖼️</span>Change picture</button>

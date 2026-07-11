@@ -1,4 +1,14 @@
 import { BackgroundId, StickerKind } from './model';
+import alienSticker from '../assets/alien.png';
+import carSticker from '../assets/Car.png';
+import catSticker from '../assets/cat.png';
+import dinoSticker from '../assets/Dino.png';
+import dogSticker from '../assets/dog.png';
+import islandSticker from '../assets/island.png';
+import mountainSticker from '../assets/mountain.png';
+import planeSticker from '../assets/plane.png';
+import santaSticker from '../assets/santa.png';
+import trainSticker from '../assets/train.png';
 
 export const BACKGROUNDS: { id: BackgroundId; label: string; emoji: string }[] = [
   { id: 'blank', label: 'Blank paper', emoji: '✨' },
@@ -10,12 +20,35 @@ export const BACKGROUNDS: { id: BackgroundId; label: string; emoji: string }[] =
   { id: 'friend', label: 'Friendly face picture', emoji: '😊' },
 ];
 
-export const STICKERS: { kind: StickerKind; label: string; emoji: string }[] = [
+export const STICKERS: { kind: StickerKind; label: string; emoji?: string; image?: string }[] = [
   { kind: 'sun', label: 'Sun', emoji: '☀️' }, { kind: 'cloud', label: 'Cloud', emoji: '☁️' },
   { kind: 'star', label: 'Star', emoji: '⭐' }, { kind: 'heart', label: 'Heart', emoji: '❤️' },
   { kind: 'tree', label: 'Tree', emoji: '🌳' }, { kind: 'car', label: 'Car', emoji: '🚙' },
   { kind: 'cat', label: 'Cat', emoji: '🐱' }, { kind: 'dog', label: 'Dog', emoji: '🐶' },
+  { kind: 'asset-alien', label: 'Alien spaceship', image: alienSticker },
+  { kind: 'asset-car', label: 'Painted car', image: carSticker },
+  { kind: 'asset-cat', label: 'Painted cat', image: catSticker },
+  { kind: 'asset-dino', label: 'Painted dinosaur', image: dinoSticker },
+  { kind: 'asset-dog', label: 'Painted dog', image: dogSticker },
+  { kind: 'asset-island', label: 'Island', image: islandSticker },
+  { kind: 'asset-mountain', label: 'Mountain', image: mountainSticker },
+  { kind: 'asset-plane', label: 'Airplane', image: planeSticker },
+  { kind: 'asset-santa', label: 'Santa', image: santaSticker },
+  { kind: 'asset-train', label: 'Train', image: trainSticker },
 ];
+
+const stickerImages = new Map<StickerKind, HTMLImageElement>();
+let stickerPreload: Promise<void> | undefined;
+
+export function preloadStickerAssets(): Promise<void> {
+  if (typeof Image === 'undefined') return Promise.resolve();
+  stickerPreload ??= Promise.all(STICKERS.filter(sticker => sticker.image).map(sticker => new Promise<void>(resolve => {
+    const image = new Image();
+    image.onload = () => resolve(); image.onerror = () => resolve(); image.src = sticker.image!;
+    stickerImages.set(sticker.kind,image);
+  }))).then(() => undefined);
+  return stickerPreload;
+}
 
 const outline = (ctx: CanvasRenderingContext2D) => {
   ctx.strokeStyle = '#40546b'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -59,7 +92,13 @@ export function drawBackground(ctx: CanvasRenderingContext2D, id: BackgroundId, 
 }
 
 export function drawSticker(ctx: CanvasRenderingContext2D, kind: StickerKind, x: number, y: number, size: number) {
-  const emoji = STICKERS.find(s => s.kind === kind)?.emoji ?? '⭐';
+  const sticker = STICKERS.find(s => s.kind === kind);
+  const image = sticker?.image ? stickerImages.get(kind) : undefined;
+  if (image?.complete && image.naturalWidth) {
+    ctx.save();ctx.shadowColor='rgba(35,45,60,.22)';ctx.shadowBlur=size*.08;ctx.shadowOffsetY=size*.05;
+    ctx.drawImage(image,x-size/2,y-size/2,size,size);ctx.restore();return;
+  }
+  const emoji = sticker?.emoji ?? '⭐';
   ctx.save(); ctx.font = `${size}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.shadowColor='rgba(35,45,60,.22)'; ctx.shadowBlur=size*.08; ctx.shadowOffsetY=size*.05;
