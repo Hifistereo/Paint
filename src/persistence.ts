@@ -1,4 +1,4 @@
-import { ArtworkScene, isArtworkScene, makeBlankScene } from './model';
+import { ArtworkScene, makeBlankScene, migrateArtworkScene } from './model';
 
 const DB_NAME = 'little-fingers-paint';
 const STORE = 'artwork';
@@ -31,7 +31,7 @@ export async function loadScene(): Promise<ArtworkScene> {
       request.onerror = () => reject(request.error);
     });
     db.close();
-    return isArtworkScene(value) ? value : makeBlankScene();
+    return migrateArtworkScene(value) ?? makeBlankScene();
   } catch {
     return makeBlankScene();
   }

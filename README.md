@@ -1,6 +1,8 @@
 # Little Fingers Paint
 
-A touch-first, offline finger-painting MVP designed for toddlers. It opens directly to the canvas and includes large colour/tool controls, erasing, undo, colouring pictures, draggable stickers, IndexedDB autosave, and parent-gated PNG export.
+A touch-first, offline finger-painting app designed for toddlers. It opens directly to the canvas and includes six textured brushes, large colour/tool controls, erasing, undo, colouring pictures, draggable stickers, IndexedDB autosave, and parent-gated PNG export.
+
+Local builds show `build dev` at the bottom of the app. GitHub Pages deployments use the workflow run number so every pushed build has a distinct visible identifier.
 
 ## Run locally
 

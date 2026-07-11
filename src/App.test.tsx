@@ -14,6 +14,26 @@ describe('child controls', () => {
     fireEvent.click(screen.getByLabelText('Choose a sticker'));fireEvent.click(screen.getByLabelText('Star'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();expect(screen.getByText('Tap the paper!')).toBeInTheDocument();
   });
+  it('switches brushes and remembers the choice after using the eraser', async () => {
+    render(<App/>);await waitFor(()=>screen.getByLabelText('Drawing canvas'));
+    fireEvent.click(screen.getByLabelText('Paint brush'));
+    expect(screen.getByRole('dialog',{name:'Choose a brush'})).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('Soft'));
+    fireEvent.click(screen.getByLabelText('Eraser'));
+    fireEvent.click(screen.getByLabelText('Paint brush'));
+    expect(screen.getByLabelText('Soft')).toHaveAttribute('aria-pressed','true');
+  });
+  it('shows the package version with the local build fallback', async () => {
+    render(<App/>);await waitFor(()=>screen.getByLabelText('Drawing canvas'));
+    expect(screen.getByText('v1.0.0 · build dev')).toBeInTheDocument();
+  });
+  it('offers a clear canvas action in the painting tool rail', async () => {
+    render(<App/>);await waitFor(()=>screen.getByLabelText('Drawing canvas'));
+    const clear=screen.getByLabelText('Clear canvas');
+    expect(clear).toBeInTheDocument();
+    fireEvent.click(clear);
+    expect(screen.getByLabelText('Undo last action')).not.toBeDisabled();
+  });
 });
 
 describe('parent gate', () => {

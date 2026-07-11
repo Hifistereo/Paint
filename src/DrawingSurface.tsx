@@ -1,12 +1,13 @@
 import { PointerEvent, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { drawBackground } from './art';
-import { ArtworkScene, Point, StickerKind, Stroke } from './model';
-import { canvasPoint, drawStroke, hitSticker, renderPaint, renderStickers } from './rendering';
+import { ArtworkScene, BrushKind, Point, StickerKind, Stroke } from './model';
+import { BRUSH_WIDTHS, canvasPoint, drawStroke, hitSticker, renderPaint, renderStickers } from './rendering';
 
 interface Props {
   scene: ArtworkScene;
   mode: 'paint' | 'erase';
   colour: string;
+  brush: BrushKind;
   pendingSticker: StickerKind | null;
   onStickerPlaced: () => void;
   onCommit: (next: ArtworkScene) => void;
@@ -15,12 +16,12 @@ interface Props {
 
 const id = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
-export default function DrawingSurface({ scene, mode, colour, pendingSticker, onStickerPlaced, onCommit, onSound }: Props) {
+export default function DrawingSurface({ scene, mode, colour, brush, pendingSticker, onStickerPlaced, onCommit, onSound }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLCanvasElement>(null); const paintRef = useRef<HTMLCanvasElement>(null); const stickerRef = useRef<HTMLCanvasElement>(null); const liveRef = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ w: 1, h: 1, dpr: 1 });
   const [selected, setSelected] = useState<string>();
-  const activePointer = useRef<number|undefined>(undefined); const points = useRef<Point[]>([]); const drag = useRef<{ id: string; start: Point; original: Point; current: Point; moved: boolean }|undefined>(undefined);
+  const activePointer = useRef<number|undefined>(undefined); const points = useRef<Point[]>([]); const strokeId = useRef<string|undefined>(undefined); const drag = useRef<{ id: string; start: Point; original: Point; current: Point; moved: boolean }|undefined>(undefined);
 
   useLayoutEffect(() => {
     const element = wrapRef.current!;
@@ -54,8 +55,8 @@ export default function DrawingSurface({ scene, mode, colour, pendingSticker, on
       onCommit({...scene,stickers:[...scene.stickers,{id:id(),kind:pendingSticker,x:p.x,y:p.y,size:.18}]});
       onStickerPlaced();onSound();activePointer.current=undefined;wrapRef.current!.releasePointerCapture(e.pointerId);return;
     }
-    points.current=[p];
-    const stroke:Stroke={id:id(),points:[p],colour,width:.045,mode};
+    points.current=[p];strokeId.current=id();
+    const stroke:Stroke={id:strokeId.current,points:[p],colour,width:mode==='erase'?.045:BRUSH_WIDTHS[brush],mode,brush};
     drawStroke(liveRef.current!.getContext('2d')!,stroke,size.w,size.h);
   };
 
@@ -69,7 +70,7 @@ export default function DrawingSurface({ scene, mode, colour, pendingSticker, on
     }
     if (!points.current.length) return;
     const last=points.current.at(-1)!; if (Math.hypot(p.x-last.x,p.y-last.y)<.003) return;
-    points.current.push(p); clearLive(); drawStroke(liveRef.current!.getContext('2d')!,{id:'live',points:points.current,colour,width:.045,mode},size.w,size.h);
+    points.current.push(p); clearLive(); drawStroke(liveRef.current!.getContext('2d')!,{id:strokeId.current!,points:points.current,colour,width:mode==='erase'?.045:BRUSH_WIDTHS[brush],mode,brush},size.w,size.h);
   };
 
   const finish = (e: PointerEvent) => {
@@ -79,7 +80,7 @@ export default function DrawingSurface({ scene, mode, colour, pendingSticker, on
       else renderStickers(stickerRef.current!.getContext('2d')!,scene,size.w,size.h,d.id);
       drag.current=undefined;
     } else if (points.current.length) {
-      onCommit({...scene,strokes:[...scene.strokes,{id:id(),points:[...points.current],colour,width:.045,mode}]});points.current=[];clearLive();
+      onCommit({...scene,strokes:[...scene.strokes,{id:strokeId.current!,points:[...points.current],colour,width:mode==='erase'?.045:BRUSH_WIDTHS[brush],mode,brush}]});points.current=[];strokeId.current=undefined;clearLive();
     }
     activePointer.current=undefined;
   };

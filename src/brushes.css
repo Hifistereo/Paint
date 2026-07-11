@@ -1,0 +1,96 @@
+.app-shell {
+  position: relative;
+  padding-bottom: max(22px, calc(env(safe-area-inset-bottom) + 18px));
+}
+
+.brush-tool span {
+  display: grid;
+  place-items: center;
+}
+
+.brush-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.brush-grid button {
+  min-height: 132px;
+  display: grid;
+  place-items: center;
+  gap: 7px;
+  padding: 12px;
+  border: 5px solid #fff;
+  border-radius: 25px;
+  background: #eef6ff;
+  color: #26384a;
+  box-shadow: 0 5px 0 #ccd6df;
+  font: 800 19px inherit;
+  cursor: pointer;
+}
+
+.brush-grid button:active { transform: translateY(4px); }
+.brush-grid button.chosen { outline: 6px solid #7464df; background: #f2efff; }
+
+.brush-preview {
+  position: relative;
+  display: block;
+  width: min(116px, 80%);
+  height: 62px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.brush-preview i {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 50%;
+  height: 20px;
+  transform: translateY(-50%) rotate(-7deg);
+  border-radius: 999px;
+  background: #2878e8;
+}
+
+.brush-preview.marker i { height: 30px; opacity: .48; }
+.brush-preview.soft i { height: 32px; opacity: .5; filter: blur(8px); }
+.brush-preview.fog i { height: 48px; opacity: .42; filter: blur(13px); }
+.brush-preview.watercolor i {
+  height: 28px;
+  opacity: .38;
+  filter: saturate(1.15);
+  box-shadow: 8px -5px 0 #2878e844, -7px 4px 0 #2878e83d;
+}
+.brush-preview.crayon i {
+  height: 21px;
+  border-radius: 7px;
+  background: repeating-linear-gradient(12deg,#2878e8 0 4px,#2878e8aa 4px 6px,transparent 6px 8px);
+  outline: 2px dashed #2878e899;
+}
+
+.app-version {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: max(3px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  color: #596878;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  opacity: .72;
+  pointer-events: none;
+}
+
+@media(max-width: 540px) {
+  .brush-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .brush-grid button { min-height: 112px; }
+}
+
+@media(orientation: landscape) and (max-height: 600px) {
+  .brush-grid button { min-height: 92px; grid-template-columns: 80px 1fr; }
+  .brush-preview { width: 76px; height: 48px; }
+}
