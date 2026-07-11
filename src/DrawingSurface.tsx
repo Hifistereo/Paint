@@ -19,7 +19,7 @@ const id = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(
 
 export default function DrawingSurface({ scene, mode, colour, brush, assetRevision, pendingSticker, onStickerPlaced, onCommit, onSound }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const bgRef = useRef<HTMLCanvasElement>(null); const paintRef = useRef<HTMLCanvasElement>(null); const stickerRef = useRef<HTMLCanvasElement>(null); const liveRef = useRef<HTMLCanvasElement>(null);
+  const bgRef = useRef<HTMLCanvasElement>(null); const paintRef = useRef<HTMLCanvasElement>(null); const templateRef = useRef<HTMLCanvasElement>(null); const stickerRef = useRef<HTMLCanvasElement>(null); const liveRef = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ w: 1, h: 1, dpr: 1 });
   const [selected, setSelected] = useState<string>();
   const activePointer = useRef<number|undefined>(undefined); const points = useRef<Point[]>([]); const strokeId = useRef<string|undefined>(undefined); const drag = useRef<{ id: string; start: Point; original: Point; current: Point; moved: boolean }|undefined>(undefined);
@@ -34,9 +34,10 @@ export default function DrawingSurface({ scene, mode, colour, brush, assetRevisi
   }, []);
 
   useLayoutEffect(() => {
-    for (const canvas of [bgRef.current,paintRef.current,stickerRef.current,liveRef.current]) { if (canvas) { canvas.width=size.w;canvas.height=size.h; } }
-    drawBackground(bgRef.current!.getContext('2d')!,scene.backgroundId,size.w,size.h);
+    for (const canvas of [bgRef.current,paintRef.current,liveRef.current,templateRef.current,stickerRef.current]) { if (canvas) { canvas.width=size.w;canvas.height=size.h; } }
+    drawBackground(bgRef.current!.getContext('2d')!,'blank',size.w,size.h);
     renderPaint(paintRef.current!.getContext('2d')!,scene,size.w,size.h);
+    drawBackground(templateRef.current!.getContext('2d')!,scene.backgroundId,size.w,size.h,true);
     renderStickers(stickerRef.current!.getContext('2d')!,scene,size.w,size.h,selected);
   }, [size, scene, selected, assetRevision]);
 
@@ -88,7 +89,7 @@ export default function DrawingSurface({ scene, mode, colour, brush, assetRevisi
 
   return <div ref={wrapRef} className={`drawing-surface ${pendingSticker?'placing-sticker':''}`} aria-label="Drawing canvas"
     onPointerDown={down} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish}>
-    <canvas ref={bgRef}/><canvas ref={paintRef}/><canvas ref={stickerRef}/><canvas ref={liveRef}/>
+    <canvas ref={bgRef}/><canvas ref={paintRef}/><canvas ref={liveRef}/><canvas ref={templateRef}/><canvas ref={stickerRef}/>
     {pendingSticker && <div className="tap-hint" aria-live="polite">Tap the paper!</div>}
   </div>;
 }

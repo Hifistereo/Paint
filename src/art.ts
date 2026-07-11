@@ -9,8 +9,18 @@ import mountainSticker from '../assets/mountain.png';
 import planeSticker from '../assets/plane.png';
 import santaSticker from '../assets/santa.png';
 import trainSticker from '../assets/train.png';
+import canvas1 from '../assets/canvas1.png';
+import canvas2 from '../assets/canvas2.png';
+import canvas3 from '../assets/canvas3.png';
+import canvas4 from '../assets/canvas4.png';
+import canvas5 from '../assets/canvas5.png';
+import canvas6 from '../assets/canvas6.png';
+import canvas7 from '../assets/canvas7.png';
+import canvas8 from '../assets/canvas8.png';
+import canvas9 from '../assets/canvas9.png';
+import canvas10 from '../assets/canvas10.png';
 
-export const BACKGROUNDS: { id: BackgroundId; label: string; emoji: string }[] = [
+export const BACKGROUNDS: { id: BackgroundId; label: string; emoji?: string; image?: string }[] = [
   { id: 'blank', label: 'Blank paper', emoji: '✨' },
   { id: 'animal', label: 'Bunny picture', emoji: '🐰' },
   { id: 'car', label: 'Car picture', emoji: '🚗' },
@@ -18,6 +28,16 @@ export const BACKGROUNDS: { id: BackgroundId; label: string; emoji: string }[] =
   { id: 'flower', label: 'Flower picture', emoji: '🌼' },
   { id: 'dinosaur', label: 'Dinosaur picture', emoji: '🦕' },
   { id: 'friend', label: 'Friendly face picture', emoji: '😊' },
+  { id: 'canvas1', label: 'Car coloring picture', image: canvas1 },
+  { id: 'canvas2', label: 'Airplane coloring picture', image: canvas2 },
+  { id: 'canvas3', label: 'Rocket coloring picture', image: canvas3 },
+  { id: 'canvas4', label: 'Dinosaur coloring picture', image: canvas4 },
+  { id: 'canvas5', label: 'Puppy coloring picture', image: canvas5 },
+  { id: 'canvas6', label: 'Kitten coloring picture', image: canvas6 },
+  { id: 'canvas7', label: 'Mountain coloring picture', image: canvas7 },
+  { id: 'canvas8', label: 'Island coloring picture', image: canvas8 },
+  { id: 'canvas9', label: 'Train coloring picture', image: canvas9 },
+  { id: 'canvas10', label: 'Spaceship coloring picture', image: canvas10 },
 ];
 
 export const STICKERS: { kind: StickerKind; label: string; emoji?: string; image?: string }[] = [
@@ -33,32 +53,56 @@ export const STICKERS: { kind: StickerKind; label: string; emoji?: string; image
   { kind: 'asset-island', label: 'Island', image: islandSticker },
   { kind: 'asset-mountain', label: 'Mountain', image: mountainSticker },
   { kind: 'asset-plane', label: 'Airplane', image: planeSticker },
-  { kind: 'asset-santa', label: 'Santa', image: santaSticker },
+  { kind: 'asset-santa', label: 'Rocket', image: santaSticker },
   { kind: 'asset-train', label: 'Train', image: trainSticker },
 ];
 
 const stickerImages = new Map<StickerKind, HTMLImageElement>();
-let stickerPreload: Promise<void> | undefined;
+const pictureLineArt = new Map<BackgroundId, HTMLCanvasElement>();
+let artPreload: Promise<void> | undefined;
 
-export function preloadStickerAssets(): Promise<void> {
+const makeLineArt = (image: HTMLImageElement) => {
+  const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+  const context=canvas.getContext('2d',{willReadFrequently:true})!;context.drawImage(image,0,0);
+  const pixels=context.getImageData(0,0,canvas.width,canvas.height);
+  for(let i=0;i<pixels.data.length;i+=4){
+    const luminance=pixels.data[i]*.2126+pixels.data[i+1]*.7152+pixels.data[i+2]*.0722;
+    const strength=Math.max(0,Math.min(1,(215-luminance)/75));
+    pixels.data[i+3]=Math.round(pixels.data[i+3]*strength);
+  }
+  context.clearRect(0,0,canvas.width,canvas.height);context.putImageData(pixels,0,0);return canvas;
+};
+
+export function preloadArtAssets(): Promise<void> {
   if (typeof Image === 'undefined') return Promise.resolve();
-  stickerPreload ??= Promise.all(STICKERS.filter(sticker => sticker.image).map(sticker => new Promise<void>(resolve => {
+  if(artPreload) return artPreload;
+  const stickerLoads=STICKERS.filter(sticker => sticker.image).map(sticker => new Promise<void>(resolve => {
     const image = new Image();
     image.onload = () => resolve(); image.onerror = () => resolve(); image.src = sticker.image!;
     stickerImages.set(sticker.kind,image);
-  }))).then(() => undefined);
-  return stickerPreload;
+  }));
+  const pictureLoads=BACKGROUNDS.filter(picture => picture.image).map(picture => new Promise<void>(resolve => {
+    const image=new Image();image.onload=()=>{pictureLineArt.set(picture.id,makeLineArt(image));resolve();};image.onerror=()=>resolve();image.src=picture.image!;
+  }));
+  artPreload ??= Promise.all([...stickerLoads,...pictureLoads]).then(() => undefined);
+  return artPreload;
 }
 
 const outline = (ctx: CanvasRenderingContext2D) => {
   ctx.strokeStyle = '#40546b'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = 'rgba(255,255,255,0)';
 };
 
-export function drawBackground(ctx: CanvasRenderingContext2D, id: BackgroundId, w: number, h: number) {
+export function drawBackground(ctx: CanvasRenderingContext2D, id: BackgroundId, w: number, h: number, lineOnly=false) {
   ctx.save();
-  ctx.fillStyle = '#fffdf8'; ctx.fillRect(0, 0, w, h);
+  if(lineOnly) ctx.clearRect(0,0,w,h); else {ctx.fillStyle = '#fffdf8';ctx.fillRect(0,0,w,h);}
   if (id === 'blank') { ctx.restore(); return; }
+  const picture=pictureLineArt.get(id);
+  if(BACKGROUNDS.some(item=>item.id===id&&item.image)){
+    if(lineOnly&&picture){const scale=Math.min(w/picture.width,h/picture.height),dw=picture.width*scale,dh=picture.height*scale;ctx.drawImage(picture,(w-dw)/2,(h-dh)/2,dw,dh);}
+    ctx.restore();return;
+  }
+  if(!lineOnly){ctx.restore();return;}
   outline(ctx);
   const X = (n: number) => n * w; const Y = (n: number) => n * h;
   if (id === 'house') {

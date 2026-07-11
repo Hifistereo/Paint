@@ -136,9 +136,11 @@ export function renderStickers(ctx: CanvasRenderingContext2D, scene: ArtworkScen
 }
 
 export function renderComposition(ctx: CanvasRenderingContext2D, scene: ArtworkScene, w: number, h: number) {
-  drawBackground(ctx,scene.backgroundId,w,h);
+  drawBackground(ctx,'blank',w,h);
   const paint = document.createElement('canvas'); paint.width=w;paint.height=h;
   renderPaint(paint.getContext('2d')!,scene,w,h);ctx.drawImage(paint,0,0);
+  const template=document.createElement('canvas');template.width=w;template.height=h;
+  drawBackground(template.getContext('2d')!,scene.backgroundId,w,h,true);ctx.drawImage(template,0,0);
   for (const s of scene.stickers) drawSticker(ctx,s.kind,s.x*w,s.y*h,s.size*Math.min(w,h));
 }
 

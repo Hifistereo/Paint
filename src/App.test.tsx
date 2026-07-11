@@ -20,6 +20,13 @@ describe('child controls', () => {
     expect(screen.getByLabelText('Alien spaceship').querySelector('img')).toBeInTheDocument();
     expect(screen.getByLabelText('Train').querySelector('img')).toBeInTheDocument();
   });
+  it('includes all ten imported coloring pictures', async () => {
+    render(<App/>);await waitFor(()=>screen.getByLabelText('Drawing canvas'));
+    fireEvent.click(screen.getByLabelText('Choose a picture'));
+    expect(screen.getByLabelText('Car coloring picture').querySelector('img')).toBeInTheDocument();
+    expect(screen.getByLabelText('Spaceship coloring picture').querySelector('img')).toBeInTheDocument();
+    expect(screen.getAllByRole('button').filter(button=>button.getAttribute('aria-label')?.endsWith('coloring picture'))).toHaveLength(10);
+  });
   it('switches brushes and remembers the choice after using the eraser', async () => {
     render(<App/>);await waitFor(()=>screen.getByLabelText('Drawing canvas'));
     fireEvent.click(screen.getByLabelText('Paint brush'));
