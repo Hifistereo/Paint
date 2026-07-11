@@ -1,0 +1,19 @@
+{
+  "name": "Little Fingers Paint",
+  "short_name": "Little Fingers",
+  "description": "A simple, touch-first finger painting app for little artists.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7d7",
+  "theme_color": "#fff7d7",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./paint-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
