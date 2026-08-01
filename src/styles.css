@@ -1,1 +1,436 @@
-:root{font-family:"Trebuchet MS","Segoe UI",sans-serif;color:#26384a;background:#fff7d7;font-synthesis:none;--purple:#7362df}*{box-sizing:border-box}html,body,#root{width:100%;height:100%;margin:0;overflow:hidden}body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.app-shell{height:100%;display:grid;grid-template-rows:76px minmax(0,1fr) 102px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:10px;background:radial-gradient(circle at 15% 5%,#fff 0 4%,transparent 15%),#fff7d7}.topbar{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:clamp(18px,3vw,30px);color:#4a4f69}.brand span{font-size:42px}.top-tools{display:flex;gap:12px}.workspace{min-height:0;display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px}.tool-rail{display:flex;flex-direction:column;justify-content:center;gap:12px}.tool-button{position:relative;width:72px;height:72px;min-width:64px;min-height:64px;border:4px solid #fff;border-radius:23px;background:#fff;box-shadow:0 5px 0 #d9d3b5,0 8px 16px #7f765229;font-size:34px;cursor:pointer;transition:transform .12s,box-shadow .12s}.tool-button:active,.tool-button.active{transform:translateY(3px) scale(.94);box-shadow:0 2px 0 #bbb38e,0 3px 9px #7f765233}.tool-button.active{outline:5px solid #8170ea;background:#f0edff}.tool-button:focus-visible,.colour:focus-visible,.sheet button:focus-visible{outline:5px solid #2b6fe4;outline-offset:3px}.tool-button:disabled{filter:grayscale(1);opacity:.38;cursor:default}.grownup{font-size:28px}.grownup i{position:absolute;inset:-4px;border-radius:23px;pointer-events:none}.grownup.holding i{background:conic-gradient(#7362df 0,transparent 0);animation:hold-progress 3s linear forwards}.drawing-surface{position:relative;overflow:hidden;min-height:0;border:6px solid #fff;border-radius:30px;background:#fff;box-shadow:0 8px 0 #e6dba6,0 14px 30px #81794d33;touch-action:none;cursor:crosshair}.drawing-surface canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.drawing-surface.placing-sticker{cursor:copy}.tap-hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);padding:11px 20px;border-radius:999px;background:#7362df;color:white;font-weight:800;font-size:20px;box-shadow:0 5px 12px #423b7d44;animation:bob .8s infinite alternate}.palette{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.8vw,20px);overflow-x:auto;padding:5px 6px 10px;scrollbar-width:none}.palette::-webkit-scrollbar{display:none}.colour{flex:0 0 auto;width:72px;height:72px;border:7px solid #fff;border-radius:50%;background:var(--swatch);box-shadow:0 5px 0 #cfc7a1,0 7px 14px #665f3f33;cursor:pointer;transition:transform .14s}.colour[style*="#ffffff"]{box-shadow:inset 0 0 0 2px #b8c0c8,0 5px 0 #cfc7a1}.colour:active{transform:scale(.88)}.colour.selected{transform:translateY(-7px) scale(1.12);outline:5px solid #4b5270;outline-offset:2px}.scrim{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:#26384a66;padding:14px}.sheet{width:min(900px,100%);max-height:88vh;overflow:auto;background:#fffaf0;border:6px solid #fff;border-radius:32px 32px 22px 22px;padding:18px 24px 26px;box-shadow:0 -10px 35px #20304044;animation:sheet-up .22s ease-out}.sheet-title{display:flex;align-items:center;justify-content:space-between}.sheet h2{margin:0 0 14px;font-size:clamp(25px,4vw,38px)}.close{width:64px;height:64px;border:0;border-radius:50%;background:#ece7da;color:#435063;font-size:46px;line-height:1;cursor:pointer}.choice-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.choice-grid button{min-height:112px;border:5px solid #fff;border-radius:25px;background:#eef6ff;box-shadow:0 5px 0 #ccd6df;font-size:56px;cursor:pointer}.choice-grid button:active{transform:translateY(4px)}.choice-grid button.chosen{outline:6px solid #7464df;background:#f2efff}.choice-grid span{display:block;filter:drop-shadow(0 4px 3px #58606b33)}.parent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.parent-grid button{min-height:96px;border:0;border-radius:22px;background:#e8f2ff;color:#26384a;font:800 20px inherit;cursor:pointer;box-shadow:0 5px 0 #cbd9e8}.parent-grid span{display:block;font-size:38px;margin-bottom:5px}.loading{width:100%;height:100%;display:grid;place-items:center;background:#fff7d7}.loading span{font-size:80px;animation:bob .7s infinite alternate}@keyframes hold-progress{to{background:conic-gradient(#7362df 360deg,transparent 0)}}@keyframes bob{to{transform:translateX(-50%) translateY(-5px) scale(1.04)}}@keyframes sheet-up{from{transform:translateY(60px);opacity:0}}@media(max-width:720px){.app-shell{grid-template-rows:64px minmax(0,1fr) 86px;gap:7px}.brand b{display:none}.brand span{font-size:36px}.workspace{grid-template-columns:68px;gap:7px}.tool-rail{gap:7px}.tool-button{width:64px;height:64px;border-radius:20px;font-size:29px}.colour{width:64px;height:64px}.drawing-surface{border-width:4px;border-radius:21px}.choice-grid{grid-template-columns:repeat(4,1fr);gap:9px}.choice-grid button{min-height:88px;font-size:45px}.sheet{padding:14px 14px 20px}.parent-grid button{font-size:17px}}@media(max-width:430px){.app-shell{grid-template-rows:60px minmax(0,1fr) 78px;padding:6px;gap:5px}.workspace{grid-template-columns:64px;gap:5px}.tool-button{width:60px;height:60px;min-width:60px;min-height:60px;border-width:3px}.tool-rail{gap:5px}.colour{width:58px;height:58px;border-width:5px}.palette{justify-content:flex-start}.top-tools{gap:7px}.choice-grid{grid-template-columns:repeat(2,1fr)}.parent-grid{grid-template-columns:1fr 1fr}}@media(orientation:landscape) and (max-height:600px){.app-shell{grid-template-columns:72px minmax(0,1fr) 78px;grid-template-rows:58px minmax(0,1fr);grid-template-areas:"top top palette" "tools canvas palette"}.topbar{grid-area:top}.workspace{display:contents}.tool-rail{grid-area:tools}.drawing-surface{grid-area:canvas}.palette{grid-area:palette;flex-direction:column;justify-content:flex-start;padding:2px;overflow-y:auto}.colour{width:58px;height:58px}.brand b{display:block}.top-tools .tool-button{width:54px;height:54px;min-width:54px;min-height:54px}.choice-grid button{min-height:82px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+:root {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #26384a;
+  background: #fff7d7;
+  font-synthesis: none;
+  --purple: #7362df;
+  --edge-top: max(10px, env(safe-area-inset-top));
+  --edge-right: max(10px, env(safe-area-inset-right));
+  --edge-bottom: max(10px, env(safe-area-inset-bottom));
+  --edge-left: max(10px, env(safe-area-inset-left));
+  --dock-gap: 12px;
+  --slide: transform .24s cubic-bezier(.2, .8, .3, 1), opacity .18s ease;
+}
+
+* { box-sizing: border-box }
+
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden }
+
+body {
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- shell: the paper fills the whole viewport ---------- */
+
+.app-shell {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 15% 5%, #fff 0 4%, transparent 15%), #fff7d7;
+}
+
+.drawing-surface {
+  position: absolute;
+  inset: var(--edge-top) var(--edge-right) var(--edge-bottom) var(--edge-left);
+  overflow: hidden;
+  border: 6px solid #fff;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 7px 0 #e6dba6, 0 14px 30px #81794d33;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.drawing-surface canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.drawing-surface.placing-sticker { cursor: copy }
+
+.tap-hint {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: white;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 5px 12px #423b7d44;
+  animation: bob .8s infinite alternate;
+}
+
+/* ---------- floating control layer ---------- */
+
+/* The layer is transparent to touches, so paint lands on the paper everywhere
+   except on an actual control or an opened panel. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.topbar {
+  position: absolute;
+  top: calc(var(--edge-top) + 10px);
+  left: calc(var(--edge-left) + 14px);
+  right: calc(var(--edge-right) + 14px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(18px, 3vw, 30px);
+  color: #4a4f69;
+  opacity: .7;
+}
+
+.brand span { font-size: 40px }
+
+.top-tools { display: flex; gap: 12px }
+
+.topbar .tool-button { pointer-events: auto }
+
+/* ---------- docks: an anchored handle plus a panel that slides out of it ---------- */
+
+.dock { position: absolute; display: flex; align-items: center }
+
+.dock-tools {
+  left: calc(var(--edge-left) + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Full width so the swatch tray has room to lay out and wrap; the handle is
+   centred by the flex box rather than by the dock's own position. */
+.dock-colours {
+  bottom: calc(var(--edge-bottom) + 14px);
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.dock-handle {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  min-width: 64px;
+  min-height: 64px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 0 #d9d3b5, 0 10px 20px #7f765229;
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform .12s, box-shadow .12s;
+}
+
+.dock-handle:active { transform: scale(.94) }
+
+.dock-handle:focus-visible { outline: 5px solid #2b6fe4; outline-offset: 3px }
+
+/* The rainbow rim reads as "there are more colours in here". */
+.colour-handle {
+  background: conic-gradient(#ef4b4b, #ff8a34, #ffd43b, #36b66f, #2878e8, #8d5bd7, #ef4b4b);
+}
+
+.colour-handle .handle-face {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 2px #00000026;
+}
+
+.dock-handle .chev {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--purple);
+  box-shadow: 0 2px 6px #3c357040;
+  transition: transform .24s cubic-bezier(.2, .8, .3, 1);
+}
+
+.dock-handle .chev::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-top: 3px solid #fff;
+  border-right: 3px solid #fff;
+  border-radius: 1px;
+}
+
+.tool-handle .chev { top: 50%; right: -9px; margin-top: -12px }
+.tool-handle .chev::before { transform: rotate(45deg) translate(-1px, 1px) }
+.dock-tools.open .tool-handle .chev { transform: rotate(180deg) }
+
+.colour-handle .chev { left: 50%; top: -9px; margin-left: -12px }
+.colour-handle .chev::before { transform: rotate(-45deg) translate(1px, 1px) }
+.dock-colours.open .colour-handle .chev { transform: rotate(180deg) }
+
+/* Panels are placed against the handle rather than in flow with it, so opening
+   one never moves the handle — it stays a fixed target for small fingers. */
+.tool-rail, .palette {
+  position: absolute;
+  z-index: 1;
+  background: #fffaf0;
+  border: 5px solid #fff;
+  border-radius: 30px;
+  box-shadow: 0 10px 26px #6e663f38;
+  padding: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--slide);
+}
+
+.dock.open .tool-rail, .dock.open .palette { opacity: 1; pointer-events: auto }
+
+.tool-rail {
+  left: 100%;
+  top: 50%;
+  margin-left: var(--dock-gap);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: max-content;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  transform: translate(-100%, -50%);
+}
+
+.tool-rail::-webkit-scrollbar { display: none }
+
+.dock-tools.open .tool-rail { transform: translate(0, -50%) }
+
+.palette {
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  margin: 0 auto var(--dock-gap);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.6vw, 16px);
+  width: max-content;
+  max-width: min(92vw, 760px);
+  transform: translateY(100%);
+}
+
+.dock-colours.open .palette { transform: translateY(0) }
+
+/* ---------- controls ---------- */
+
+.tool-button {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  min-width: 64px;
+  min-height: 64px;
+  border: 4px solid #fff;
+  border-radius: 23px;
+  background: #fff;
+  box-shadow: 0 5px 0 #d9d3b5, 0 8px 16px #7f765229;
+  font-size: 34px;
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s;
+}
+
+.tool-button:active, .tool-button.active {
+  transform: translateY(3px) scale(.94);
+  box-shadow: 0 2px 0 #bbb38e, 0 3px 9px #7f765233;
+}
+
+.tool-button.active { outline: 5px solid #8170ea; background: #f0edff }
+
+.tool-button:focus-visible, .colour:focus-visible, .sheet button:focus-visible {
+  outline: 5px solid #2b6fe4;
+  outline-offset: 3px;
+}
+
+.tool-button:disabled { filter: grayscale(1); opacity: .38; cursor: default }
+
+.grownup { font-size: 28px }
+.grownup i { position: absolute; inset: -4px; border-radius: 23px; pointer-events: none }
+.grownup.holding i {
+  background: conic-gradient(var(--purple) 0, transparent 0);
+  animation: hold-progress 3s linear forwards;
+}
+
+.colour {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  border: 7px solid #fff;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 5px 0 #cfc7a1, 0 7px 14px #665f3f33;
+  cursor: pointer;
+  transition: transform .14s;
+}
+
+.colour[style*="#ffffff"] { box-shadow: inset 0 0 0 2px #b8c0c8, 0 5px 0 #cfc7a1 }
+.colour:active { transform: scale(.88) }
+.colour.selected {
+  transform: translateY(-7px) scale(1.12);
+  outline: 5px solid #4b5270;
+  outline-offset: 2px;
+}
+
+/* ---------- modal sheets (brushes, stickers, pictures, grown-ups) ---------- */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #26384a66;
+  padding: 14px;
+}
+
+.sheet {
+  width: min(900px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  background: #fffaf0;
+  border: 6px solid #fff;
+  border-radius: 32px 32px 22px 22px;
+  padding: 18px 24px 26px;
+  box-shadow: 0 -10px 35px #20304044;
+  animation: sheet-up .22s ease-out;
+}
+
+.sheet-title { display: flex; align-items: center; justify-content: space-between }
+.sheet h2 { margin: 0 0 14px; font-size: clamp(25px, 4vw, 38px) }
+
+.close {
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 50%;
+  background: #ece7da;
+  color: #435063;
+  font-size: 46px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.choice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px }
+.choice-grid button {
+  min-height: 112px;
+  border: 5px solid #fff;
+  border-radius: 25px;
+  background: #eef6ff;
+  box-shadow: 0 5px 0 #ccd6df;
+  font-size: 56px;
+  cursor: pointer;
+}
+.choice-grid button:active { transform: translateY(4px) }
+.choice-grid button.chosen { outline: 6px solid #7464df; background: #f2efff }
+.choice-grid span { display: block; filter: drop-shadow(0 4px 3px #58606b33) }
+
+.parent-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px }
+.parent-grid button {
+  min-height: 96px;
+  border: 0;
+  border-radius: 22px;
+  background: #e8f2ff;
+  color: #26384a;
+  font: 800 20px inherit;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #cbd9e8;
+}
+.parent-grid span { display: block; font-size: 38px; margin-bottom: 5px }
+
+.loading { width: 100%; height: 100%; display: grid; place-items: center; background: #fff7d7 }
+.loading span { font-size: 80px; animation: bob .7s infinite alternate }
+
+@keyframes hold-progress { to { background: conic-gradient(var(--purple) 360deg, transparent 0) } }
+@keyframes bob { to { transform: translateX(-50%) translateY(-5px) scale(1.04) } }
+@keyframes sheet-up { from { transform: translateY(60px); opacity: 0 } }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 720px) {
+  :root { --dock-gap: 9px }
+  .brand b { display: none }
+  .brand span { font-size: 34px }
+  .top-tools { gap: 9px }
+  .tool-button { width: 64px; height: 64px; border-radius: 20px; font-size: 29px }
+  .dock-handle { width: 68px; height: 68px; font-size: 32px }
+  .colour-handle .handle-face { width: 42px; height: 42px }
+  .colour { width: 64px; height: 64px }
+  .tool-rail, .palette { padding: 9px; border-radius: 26px }
+  .tool-rail { gap: 9px }
+  .drawing-surface { border-width: 4px; border-radius: 22px }
+  .choice-grid { gap: 9px }
+  .choice-grid button { min-height: 88px; font-size: 45px }
+  .sheet { padding: 14px 14px 20px }
+  .parent-grid button { font-size: 17px }
+}
+
+@media (max-width: 430px) {
+  :root {
+    --edge-top: max(6px, env(safe-area-inset-top));
+    --edge-right: max(6px, env(safe-area-inset-right));
+    --edge-bottom: max(6px, env(safe-area-inset-bottom));
+    --edge-left: max(6px, env(safe-area-inset-left));
+    --dock-gap: 7px;
+  }
+  .topbar {
+    top: calc(var(--edge-top) + 7px);
+    left: calc(var(--edge-left) + 8px);
+    right: calc(var(--edge-right) + 8px);
+  }
+  .dock-tools { left: calc(var(--edge-left) + 8px) }
+  .dock-colours { bottom: calc(var(--edge-bottom) + 8px) }
+  .top-tools { gap: 7px }
+  .tool-button { border-width: 3px }
+  .tool-rail, .palette { padding: 7px }
+  .palette { max-width: 94vw; gap: 8px }
+  .choice-grid { grid-template-columns: repeat(2, 1fr) }
+  .parent-grid { grid-template-columns: 1fr 1fr }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  /* Five stacked tools do not fit a short viewport — fold the rail into two columns. */
+  .tool-rail { display: grid; grid-template-columns: repeat(2, auto) }
+  .palette { max-width: min(74vw, 620px) }
+  .brand b { display: block }
+  .choice-grid button { min-height: 82px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}

@@ -13,11 +13,12 @@ interface Props {
   onStickerPlaced: () => void;
   onCommit: (next: ArtworkScene) => void;
   onSound: () => void;
+  onEngage?: () => void;
 }
 
 const id = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
-export default function DrawingSurface({ scene, mode, colour, brush, assetRevision, pendingSticker, onStickerPlaced, onCommit, onSound }: Props) {
+export default function DrawingSurface({ scene, mode, colour, brush, assetRevision, pendingSticker, onStickerPlaced, onCommit, onSound, onEngage }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLCanvasElement>(null); const paintRef = useRef<HTMLCanvasElement>(null); const templateRef = useRef<HTMLCanvasElement>(null); const stickerRef = useRef<HTMLCanvasElement>(null); const liveRef = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ w: 1, h: 1, dpr: 1 });
@@ -46,7 +47,7 @@ export default function DrawingSurface({ scene, mode, colour, brush, assetRevisi
 
   const down = (e: PointerEvent) => {
     if (activePointer.current !== undefined || !e.isPrimary) return;
-    e.preventDefault(); activePointer.current=e.pointerId; wrapRef.current!.setPointerCapture(e.pointerId);
+    e.preventDefault(); onEngage?.(); activePointer.current=e.pointerId; wrapRef.current!.setPointerCapture(e.pointerId);
     const p=normalized(e); const found=hitSticker(scene,p);
     if (found) {
       const target=scene.stickers.find(s=>s.id===found)!; setSelected(found);
