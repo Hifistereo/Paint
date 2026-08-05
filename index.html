@@ -8,9 +8,23 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Little Fingers" />
+    <!-- Nothing is fetched from another origin: no CDN, no fonts from Google,
+         no analytics. blob: is allowed for images because the canvas exports a
+         PNG that way. frame-ancestors is deliberately absent — browsers ignore
+         it in a <meta> policy and GitHub Pages cannot set response headers. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./paint-icon.svg" type="image/svg+xml" />
     <title>Little Fingers Paint</title>
+    <!-- KidMindPath design system, copied into public/shared (see README).
+         Must load before the app's own CSS, which resolves var(--kmp-*). -->
+    <link rel="stylesheet" href="./shared/kidmindpath-fonts.css" />
+    <link rel="stylesheet" href="./shared/kidmindpath-tokens.css" />
+    <link rel="stylesheet" href="./shared/kidmindpath-ui.css" />
   </head>
   <body>
     <div id="root"></div>

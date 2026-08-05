@@ -1,5 +1,13 @@
+/* Type comes from the KidMindPath design system in public/shared/ — a synced
+   copy, see README.
+
+   The yellow paper and the purple controls stay exactly as they were. This app
+   is a sheet of paper a child draws on, and those colours are the product.
+   What changes is the typeface: it used to be "Trebuchet MS", so the app
+   rendered in a different face on every operating system and looked unrelated
+   to the other games on kidmindpath.com. */
 :root {
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-family: var(--kmp-font-body);
   color: #26384a;
   background: #fff7d7;
   font-synthesis: none;
@@ -328,7 +336,7 @@ body {
 }
 
 .sheet-title { display: flex; align-items: center; justify-content: space-between }
-.sheet h2 { margin: 0 0 14px; font-size: clamp(25px, 4vw, 38px) }
+.sheet h2 { margin: 0 0 14px; font-family: var(--kmp-font-display); font-weight: 600; font-size: clamp(25px, 4vw, 38px) }
 
 .close {
   width: 64px;
@@ -357,13 +365,18 @@ body {
 .choice-grid span { display: block; filter: drop-shadow(0 4px 3px #58606b33) }
 
 .parent-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px }
+
+/* Way back to the other KidMindPath games. It lives behind the hold-to-open
+   grown-up sheet on purpose: this app opens straight onto the canvas, and a
+   link that leaves mid-drawing is the last thing a toddler's hand should find. */
+.parent-hub { margin-top: 16px; align-self: center; }
 .parent-grid button {
   min-height: 96px;
   border: 0;
   border-radius: 22px;
   background: #e8f2ff;
   color: #26384a;
-  font: 800 20px inherit;
+  font: 600 20px var(--kmp-font-display);
   cursor: pointer;
   box-shadow: 0 5px 0 #cbd9e8;
 }
