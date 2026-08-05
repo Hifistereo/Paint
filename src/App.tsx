@@ -4,6 +4,7 @@ import HoldButton from './HoldButton';
 import { BACKGROUNDS, preloadArtAssets, STICKERS } from './art';
 import { ArtworkScene, BackgroundId, BrushKind, cloneScene, makeBlankScene, StickerKind } from './model';
 import { loadScene, saveScene } from './persistence';
+import * as kmp from './kmp';
 import { renderComposition } from './rendering';
 import packageJson from '../package.json';
 
@@ -28,6 +29,9 @@ export default function App(){
   const history=useRef<ArtworkScene[]>([]); const audio=useRef<AudioContext|undefined>(undefined);
 
   useEffect(()=>{loadScene().then(s=>{setScene(s);setReady(true);});},[]);
+  // The bar back to the hub, on every screen. Paint autosaves continuously
+  // (see the debounce below), so there is nothing to flush before leaving.
+  useEffect(()=>{kmp.homeBar();},[]);
   useEffect(()=>{void preloadArtAssets().then(()=>setStickerAssetsReady(true));},[]);
   useEffect(()=>{if(!ready)return;const timer=window.setTimeout(()=>void saveScene(scene),300);return()=>clearTimeout(timer);},[scene,ready]);
   const commit=useCallback((next:ArtworkScene)=>{setScene(current=>{history.current=[...history.current.slice(-29),cloneScene(current)];return next;});},[]);

@@ -22,6 +22,59 @@ npm run build
 
 There is no backend and no network dependency at runtime.
 
+## Design
+
+`public/shared/` is **a copy of the KidMindPath design system**, not this
+repo's own code: the Fredoka and Nunito webfonts plus the shared colour, type,
+spacing and radius tokens that make all six kidmindpath.com sites look like one
+family. The source of truth is `Hifistereo/Hifistereo.github.io` under
+`shared/`, whose `shared/README.md` explains how to sync a change. Edit it
+there — a local edit here is silently overwritten on the next sync.
+
+Vite copies `public/` verbatim, so `dist/shared/` appears with no config. The
+build prints a warning that `./shared/…` does not exist at build time; that is
+expected for `public/` assets referenced from `index.html` and they resolve at
+runtime.
+
+Only the typeface changed. It used to be `"Trebuchet MS"`, which rendered as a
+different face on every operating system. **The yellow paper and the purple
+controls are untouched** — this app is a sheet of paper a child draws on, and
+those colours are the product.
+
+Fredoka ships 400/500/600/700 and nothing heavier, which is why the grown-up
+sheet's labels are 600 rather than the 800 they used to be.
+
+## Getting back to the other games
+
+The `.kmp-bar` sits at the top of the screen on every view, so swapping games is
+one tap. The canvas and the floating toolbar both offset by `--kmp-bar-h`.
+
+It leaves on a plain tap, which does mean a child can end up on the hub
+mid-drawing. Nothing is lost when they do: the scene is written to IndexedDB on
+a 300 ms debounce after every change, so coming back reopens the same picture.
+
+## One painting per child
+
+This app has no profiles of its own, so before the hub existed every child on a
+tablet painted over the last one's picture. The IndexedDB record is now keyed
+`current:<childId>` from the child chosen on kidmindpath.com
+(`src/persistence.ts`). Without a hub it stays at the original `current` and
+nothing changes.
+
+On the first load after a device gains a hub child, an existing painting at the
+old key is **copied** onto that child rather than moved — so a half-finished
+drawing is not lost, and no drawing is ever destroyed if a second child is set
+up later.
+
+## Security
+
+The page sets a `Content-Security-Policy` with `default-src 'self'`, which the
+app already satisfied — it makes no third-party requests at all. `blob:` is
+allowed for images because the canvas exports a PNG that way.
+
+`frame-ancestors` is deliberately absent: browsers ignore it in a `<meta>`
+policy and log an error for it, and GitHub Pages cannot set response headers.
+
 ## Publish with GitHub Pages
 
 1. Create an empty GitHub repository and push this project to its `main` branch.

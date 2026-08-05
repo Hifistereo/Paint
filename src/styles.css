@@ -1,5 +1,13 @@
+/* Type comes from the KidMindPath design system in public/shared/ — a synced
+   copy, see README.
+
+   The yellow paper and the purple controls stay exactly as they were. This app
+   is a sheet of paper a child draws on, and those colours are the product.
+   What changes is the typeface: it used to be "Trebuchet MS", so the app
+   rendered in a different face on every operating system and looked unrelated
+   to the other games on kidmindpath.com. */
 :root {
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-family: var(--kmp-font-body);
   color: #26384a;
   background: #fff7d7;
   font-synthesis: none;
@@ -34,7 +42,7 @@ body {
 
 .drawing-surface {
   position: absolute;
-  inset: var(--edge-top) var(--edge-right) var(--edge-bottom) var(--edge-left);
+  inset: calc(var(--kmp-bar-h, 0px) + var(--edge-top)) var(--edge-right) var(--edge-bottom) var(--edge-left);
   overflow: hidden;
   border: 6px solid #fff;
   border-radius: 30px;
@@ -82,7 +90,7 @@ body {
 
 .topbar {
   position: absolute;
-  top: calc(var(--edge-top) + 10px);
+  top: calc(var(--kmp-bar-h, 0px) + var(--edge-top) + 10px);
   left: calc(var(--edge-left) + 14px);
   right: calc(var(--edge-right) + 14px);
   display: flex;
@@ -328,7 +336,7 @@ body {
 }
 
 .sheet-title { display: flex; align-items: center; justify-content: space-between }
-.sheet h2 { margin: 0 0 14px; font-size: clamp(25px, 4vw, 38px) }
+.sheet h2 { margin: 0 0 14px; font-family: var(--kmp-font-display); font-weight: 600; font-size: clamp(25px, 4vw, 38px) }
 
 .close {
   width: 64px;
@@ -357,13 +365,18 @@ body {
 .choice-grid span { display: block; filter: drop-shadow(0 4px 3px #58606b33) }
 
 .parent-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px }
+
+/* The KidMindPath bar is fixed over the top of the viewport, so the paper has
+   to start below it. --kmp-bar-h is published by shared/kmp.js and is 0 when
+   there is no bar, which is the hifistereo.github.io case. */
+.app-shell { padding-top: var(--kmp-bar-h, 0px); }
 .parent-grid button {
   min-height: 96px;
   border: 0;
   border-radius: 22px;
   background: #e8f2ff;
   color: #26384a;
-  font: 800 20px inherit;
+  font: 600 20px var(--kmp-font-display);
   cursor: pointer;
   box-shadow: 0 5px 0 #cbd9e8;
 }
