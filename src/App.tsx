@@ -4,6 +4,7 @@ import HoldButton from './HoldButton';
 import { BACKGROUNDS, preloadArtAssets, STICKERS } from './art';
 import { ArtworkScene, BackgroundId, BrushKind, cloneScene, makeBlankScene, StickerKind } from './model';
 import { loadScene, saveScene } from './persistence';
+import * as kmp from './kmp';
 import { renderComposition } from './rendering';
 import packageJson from '../package.json';
 
@@ -28,6 +29,9 @@ export default function App(){
   const history=useRef<ArtworkScene[]>([]); const audio=useRef<AudioContext|undefined>(undefined);
 
   useEffect(()=>{loadScene().then(s=>{setScene(s);setReady(true);});},[]);
+  // The bar back to the hub, on every screen. Paint autosaves continuously
+  // (see the debounce below), so there is nothing to flush before leaving.
+  useEffect(()=>{kmp.homeBar();},[]);
   useEffect(()=>{void preloadArtAssets().then(()=>setStickerAssetsReady(true));},[]);
   useEffect(()=>{if(!ready)return;const timer=window.setTimeout(()=>void saveScene(scene),300);return()=>clearTimeout(timer);},[scene,ready]);
   const commit=useCallback((next:ArtworkScene)=>{setScene(current=>{history.current=[...history.current.slice(-29),cloneScene(current)];return next;});},[]);
@@ -93,17 +97,11 @@ export default function App(){
         {sheet==='brushes'&&<div className="brush-grid">{BRUSHES.map(item=><button key={item.kind} className={brush===item.kind?'chosen':''} aria-label={item.label} aria-pressed={brush===item.kind} onClick={()=>{setBrush(item.kind);setMode('paint');setPending(null);setSheet(null);sound();}}><span className={`brush-preview ${item.kind}`} aria-hidden="true"><i/></span><b>{item.label}</b></button>)}</div>}
         {sheet==='stickers'&&<div className="choice-grid">{STICKERS.map(s=><button key={s.kind} aria-label={s.label} onClick={()=>{setPending(s.kind);setMode('paint');setSheet(null);}}><span>{s.image?<img src={s.image} alt=""/>:s.emoji}</span></button>)}</div>}
         {sheet==='pictures'&&<div className="choice-grid pictures">{BACKGROUNDS.map(b=><button key={b.id} className={scene.backgroundId===b.id?'chosen':''} aria-label={b.label} onClick={()=>chooseBackground(b.id)}><span>{b.image?<img src={b.image} alt=""/>:b.emoji}</span></button>)}</div>}
-        {sheet==='parent'&&<><div className="parent-grid">
+        {sheet==='parent'&&<div className="parent-grid">
           <button onClick={newBlank}><span>📄</span>New blank</button><button onClick={()=>setSheet('pictures')}><span>🖼️</span>Change picture</button>
           <button onClick={clearArtwork}><span>🧹</span>Clear painting</button><button onClick={exportPng}><span>⬇️</span>Download PNG</button>
           <button aria-pressed={scene.preferences.sound} onClick={()=>setScene({...scene,preferences:{sound:!scene.preferences.sound}})}><span>{scene.preferences.sound?'🔊':'🔇'}</span>Sound {scene.preferences.sound?'on':'off'}</button>
-        </div>
-        {/* Back to the other KidMindPath games. Behind the hold-to-open
-            grown-up gate on purpose: this app opens straight onto the canvas,
-            so a link that leaves mid-drawing must not be somewhere a toddler
-            can reach. Absolute URL because the app is also served from
-            hifistereo.github.io/Paint/, where "/" is a different site. */}
-        <a className="kmp-home parent-hub" href="https://www.kidmindpath.com/"><span aria-hidden="true">←</span> KidMindPath</a></>}
+        </div>}
       </section>
     </div>}
   </main>;

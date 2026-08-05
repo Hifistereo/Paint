@@ -46,10 +46,25 @@ sheet's labels are 600 rather than the 800 they used to be.
 
 ## Getting back to the other games
 
-The link back to kidmindpath.com lives **inside the grown-up sheet**, behind
-the three-second hold on the 🔒 button. That placement is deliberate: this app
-opens straight onto the canvas with no menu, so a visible "leave" control would
-sit directly under the hand of a toddler in the middle of a drawing.
+The `.kmp-bar` sits at the top of the screen on every view, so swapping games is
+one tap. The canvas and the floating toolbar both offset by `--kmp-bar-h`.
+
+It leaves on a plain tap, which does mean a child can end up on the hub
+mid-drawing. Nothing is lost when they do: the scene is written to IndexedDB on
+a 300 ms debounce after every change, so coming back reopens the same picture.
+
+## One painting per child
+
+This app has no profiles of its own, so before the hub existed every child on a
+tablet painted over the last one's picture. The IndexedDB record is now keyed
+`current:<childId>` from the child chosen on kidmindpath.com
+(`src/persistence.ts`). Without a hub it stays at the original `current` and
+nothing changes.
+
+On the first load after a device gains a hub child, an existing painting at the
+old key is **copied** onto that child rather than moved — so a half-finished
+drawing is not lost, and no drawing is ever destroyed if a second child is set
+up later.
 
 ## Security
 

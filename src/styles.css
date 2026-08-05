@@ -42,7 +42,7 @@ body {
 
 .drawing-surface {
   position: absolute;
-  inset: var(--edge-top) var(--edge-right) var(--edge-bottom) var(--edge-left);
+  inset: calc(var(--kmp-bar-h, 0px) + var(--edge-top)) var(--edge-right) var(--edge-bottom) var(--edge-left);
   overflow: hidden;
   border: 6px solid #fff;
   border-radius: 30px;
@@ -90,7 +90,7 @@ body {
 
 .topbar {
   position: absolute;
-  top: calc(var(--edge-top) + 10px);
+  top: calc(var(--kmp-bar-h, 0px) + var(--edge-top) + 10px);
   left: calc(var(--edge-left) + 14px);
   right: calc(var(--edge-right) + 14px);
   display: flex;
@@ -366,10 +366,10 @@ body {
 
 .parent-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px }
 
-/* Way back to the other KidMindPath games. It lives behind the hold-to-open
-   grown-up sheet on purpose: this app opens straight onto the canvas, and a
-   link that leaves mid-drawing is the last thing a toddler's hand should find. */
-.parent-hub { margin-top: 16px; align-self: center; }
+/* The KidMindPath bar is fixed over the top of the viewport, so the paper has
+   to start below it. --kmp-bar-h is published by shared/kmp.js and is 0 when
+   there is no bar, which is the hifistereo.github.io case. */
+.app-shell { padding-top: var(--kmp-bar-h, 0px); }
 .parent-grid button {
   min-height: 96px;
   border: 0;
