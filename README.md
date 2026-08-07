@@ -25,7 +25,7 @@ There is no backend and no network dependency at runtime.
 ## Design
 
 `public/shared/` is **a copy of the KidMindPath design system**, not this
-repo's own code: the Fredoka and Nunito webfonts plus the shared colour, type,
+repo's own code: the Quicksand and Nunito webfonts plus the shared colour, type,
 spacing and radius tokens that make all six kidmindpath.com sites look like one
 family. The source of truth is `Hifistereo/Hifistereo.github.io` under
 `shared/`, whose `shared/README.md` explains how to sync a change. Edit it
@@ -41,8 +41,12 @@ different face on every operating system. **The yellow paper and the purple
 controls are untouched** — this app is a sheet of paper a child draws on, and
 those colours are the product.
 
-Fredoka ships 400/500/600/700 and nothing heavier, which is why the grown-up
-sheet's labels are 600 rather than the 800 they used to be.
+The display font is now Quicksand rather than Fredoka: Fredoka's `latin-ext`
+subset is missing most Latvian diacritics, and Baloo 2 — tried as a fix
+elsewhere in the family — positions combining macrons (ā/ē/ī/ū) off the base
+letter. Quicksand has full, correctly-positioned Latvian coverage. It ships
+400/500/600/700 and nothing heavier, which is why the grown-up sheet's labels
+are 600 rather than the 800 they used to be.
 
 ## Getting back to the other games
 
