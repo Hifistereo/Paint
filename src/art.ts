@@ -22,12 +22,6 @@ import canvas10 from '../assets/canvas10.png';
 
 export const BACKGROUNDS: { id: BackgroundId; label: string; emoji?: string; image?: string }[] = [
   { id: 'blank', label: 'Blank paper', emoji: '✨' },
-  { id: 'animal', label: 'Bunny picture', emoji: '🐰' },
-  { id: 'car', label: 'Car picture', emoji: '🚗' },
-  { id: 'house', label: 'House picture', emoji: '🏠' },
-  { id: 'flower', label: 'Flower picture', emoji: '🌼' },
-  { id: 'dinosaur', label: 'Dinosaur picture', emoji: '🦕' },
-  { id: 'friend', label: 'Friendly face picture', emoji: '😊' },
   { id: 'canvas1', label: 'Car coloring picture', image: canvas1 },
   { id: 'canvas2', label: 'Airplane coloring picture', image: canvas2 },
   { id: 'canvas3', label: 'Rocket coloring picture', image: canvas3 },
@@ -41,10 +35,6 @@ export const BACKGROUNDS: { id: BackgroundId; label: string; emoji?: string; ima
 ];
 
 export const STICKERS: { kind: StickerKind; label: string; emoji?: string; image?: string }[] = [
-  { kind: 'sun', label: 'Sun', emoji: '☀️' }, { kind: 'cloud', label: 'Cloud', emoji: '☁️' },
-  { kind: 'star', label: 'Star', emoji: '⭐' }, { kind: 'heart', label: 'Heart', emoji: '❤️' },
-  { kind: 'tree', label: 'Tree', emoji: '🌳' }, { kind: 'car', label: 'Car', emoji: '🚙' },
-  { kind: 'cat', label: 'Cat', emoji: '🐱' }, { kind: 'dog', label: 'Dog', emoji: '🐶' },
   { kind: 'asset-alien', label: 'Alien spaceship', image: alienSticker },
   { kind: 'asset-car', label: 'Painted car', image: carSticker },
   { kind: 'asset-cat', label: 'Painted cat', image: catSticker },
@@ -103,35 +93,14 @@ export function drawBackground(ctx: CanvasRenderingContext2D, id: BackgroundId, 
     ctx.restore();return;
   }
   if(!lineOnly){ctx.restore();return;}
+  // Every current BackgroundId is either 'blank' or a canvas illustration, both handled
+  // above — this generic face only draws for a saved id from a removed picture (see
+  // BACKGROUNDS), so an old drawing still opens instead of crashing.
   outline(ctx);
   const X = (n: number) => n * w; const Y = (n: number) => n * h;
-  if (id === 'house') {
-    ctx.beginPath(); ctx.rect(X(.27), Y(.38), X(.46), Y(.43)); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(X(.2),Y(.4)); ctx.lineTo(X(.5),Y(.13)); ctx.lineTo(X(.8),Y(.4)); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeRect(X(.44),Y(.58),X(.13),Y(.23)); ctx.strokeRect(X(.31),Y(.5),X(.1),Y(.12)); ctx.strokeRect(X(.6),Y(.5),X(.1),Y(.12));
-  } else if (id === 'car') {
-    ctx.beginPath(); ctx.moveTo(X(.16),Y(.63)); ctx.lineTo(X(.23),Y(.44)); ctx.lineTo(X(.38),Y(.42)); ctx.lineTo(X(.48),Y(.27)); ctx.lineTo(X(.68),Y(.27)); ctx.lineTo(X(.79),Y(.43)); ctx.lineTo(X(.87),Y(.48)); ctx.lineTo(X(.87),Y(.67)); ctx.lineTo(X(.16),Y(.67)); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(X(.43),Y(.42)); ctx.lineTo(X(.51),Y(.31)); ctx.lineTo(X(.65),Y(.31)); ctx.lineTo(X(.72),Y(.42)); ctx.closePath(); ctx.stroke();
-    for (const x of [.31,.72]) { ctx.beginPath(); ctx.arc(X(x),Y(.68),Math.min(w,h)*.085,0,Math.PI*2); ctx.fill(); ctx.stroke(); }
-  } else if (id === 'flower') {
-    ctx.beginPath(); ctx.moveTo(X(.5),Y(.85)); ctx.quadraticCurveTo(X(.45),Y(.58),X(.51),Y(.39)); ctx.stroke();
-    for (let a=0;a<Math.PI*2;a+=Math.PI/3) { ctx.beginPath(); ctx.ellipse(X(.5)+Math.cos(a)*w*.13,Y(.34)+Math.sin(a)*h*.17,w*.1,h*.13,a,0,Math.PI*2); ctx.fill(); ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(X(.5),Y(.34),Math.min(w,h)*.09,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(X(.4),Y(.67),X(.1),Y(.06),-.5,0,Math.PI*2); ctx.stroke();
-  } else if (id === 'animal') {
-    ctx.beginPath(); ctx.ellipse(X(.42),Y(.26),X(.09),Y(.2),-.15,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(X(.58),Y(.26),X(.09),Y(.2),.15,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(X(.5),Y(.56),X(.25),Y(.3),0,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(X(.42),Y(.52),9,0,Math.PI*2); ctx.fillStyle='#40546b';ctx.fill(); ctx.beginPath();ctx.arc(X(.58),Y(.52),9,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.moveTo(X(.47),Y(.62));ctx.quadraticCurveTo(X(.5),Y(.66),X(.53),Y(.62));ctx.stroke();
-  } else if (id === 'dinosaur') {
-    ctx.beginPath();ctx.moveTo(X(.16),Y(.67));ctx.quadraticCurveTo(X(.34),Y(.45),X(.5),Y(.54));ctx.quadraticCurveTo(X(.58),Y(.18),X(.78),Y(.23));ctx.quadraticCurveTo(X(.9),Y(.28),X(.81),Y(.39));ctx.lineTo(X(.7),Y(.43));ctx.lineTo(X(.67),Y(.72));ctx.lineTo(X(.56),Y(.72));ctx.lineTo(X(.55),Y(.58));ctx.quadraticCurveTo(X(.35),Y(.72),X(.16),Y(.67));ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.beginPath();ctx.arc(X(.77),Y(.29),7,0,Math.PI*2);ctx.fillStyle='#40546b';ctx.fill();
-  } else {
-    ctx.beginPath();ctx.arc(X(.5),Y(.5),Math.min(w,h)*.3,0,Math.PI*2);ctx.fill();ctx.stroke();
-    ctx.beginPath();ctx.arc(X(.4),Y(.45),10,0,Math.PI*2);ctx.fillStyle='#40546b';ctx.fill();ctx.beginPath();ctx.arc(X(.6),Y(.45),10,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.arc(X(.5),Y(.52),Math.min(w,h)*.13,.15,Math.PI-.15);ctx.stroke();
-  }
+  ctx.beginPath();ctx.arc(X(.5),Y(.5),Math.min(w,h)*.3,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.arc(X(.4),Y(.45),10,0,Math.PI*2);ctx.fillStyle='#40546b';ctx.fill();ctx.beginPath();ctx.arc(X(.6),Y(.45),10,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(X(.5),Y(.52),Math.min(w,h)*.13,.15,Math.PI-.15);ctx.stroke();
   ctx.restore();
 }
 

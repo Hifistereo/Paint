@@ -1,9 +1,9 @@
 export type ToolMode = 'paint' | 'erase';
 export type BrushKind = 'solid' | 'marker' | 'soft' | 'fog' | 'watercolor' | 'crayon';
-export type StickerKind = 'sun' | 'cloud' | 'star' | 'heart' | 'tree' | 'car' | 'cat' | 'dog' |
+export type StickerKind =
   'asset-alien' | 'asset-car' | 'asset-cat' | 'asset-dino' | 'asset-dog' |
   'asset-island' | 'asset-mountain' | 'asset-plane' | 'asset-santa' | 'asset-train';
-export type BackgroundId = 'blank' | 'animal' | 'car' | 'house' | 'flower' | 'dinosaur' | 'friend' |
+export type BackgroundId = 'blank' |
   'canvas1' | 'canvas2' | 'canvas3' | 'canvas4' | 'canvas5' |
   'canvas6' | 'canvas7' | 'canvas8' | 'canvas9' | 'canvas10';
 
