@@ -418,7 +418,7 @@ body {
     --dock-gap: 7px;
   }
   .topbar {
-    top: calc(var(--edge-top) + 7px);
+    top: calc(var(--kmp-bar-h, 0px) + var(--edge-top) + 7px);
     left: calc(var(--edge-left) + 8px);
     right: calc(var(--edge-right) + 8px);
   }

@@ -19,7 +19,7 @@ describe('child controls', () => {
   it('chooses a sticker and returns to the canvas with a placement hint', async () => {
     render(<App/>);await waitFor(()=>screen.getByLabelText('Drawing canvas'));
     openTools();
-    fireEvent.click(screen.getByLabelText('Choose a sticker'));fireEvent.click(screen.getByLabelText('Star'));
+    fireEvent.click(screen.getByLabelText('Choose a sticker'));fireEvent.click(screen.getByLabelText('Alien spaceship'));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();expect(screen.getByText('Tap the paper!')).toBeInTheDocument();
   });
   it('includes the imported image assets in the sticker choices', async () => {

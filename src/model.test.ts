@@ -31,7 +31,7 @@ describe('scene model', () => {
     expect(canvasPoint(element,-20,500)).toEqual({x:0,y:1});
   });
   it('hit-tests the topmost sticker', () => {
-    const scene=makeBlankScene();scene.stickers=[{id:'a',kind:'sun',x:.5,y:.5,size:.2},{id:'b',kind:'star',x:.5,y:.5,size:.2}];
+    const scene=makeBlankScene();scene.stickers=[{id:'a',kind:'asset-alien',x:.5,y:.5,size:.2},{id:'b',kind:'asset-car',x:.5,y:.5,size:.2}];
     expect(hitSticker(scene,{x:.5,y:.5})).toBe('b');
     expect(hitSticker(scene,{x:.05,y:.05})).toBeUndefined();
   });
