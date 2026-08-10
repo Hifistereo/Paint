@@ -48,6 +48,35 @@ letter. Quicksand has full, correctly-positioned Latvian coverage. It ships
 400/500/600/700 and nothing heavier, which is why the grown-up sheet's labels
 are 600 rather than the 800 they used to be.
 
+## Offline / PWA
+
+The app installs and works fully offline. `scripts/generate-sw.mjs` runs as a
+Vite plugin on every `npm run build`, after Vite (and its `public/` copy
+step) has finished writing `dist/`: it scans the real output directory,
+hashes every file's path and contents, and writes `dist/sw.js` with that hash
+baked in as the cache name and the full file list baked in as the precache
+list. Nothing here is hand-maintained — unlike KidlaTest/ENG-learning in this
+org, whose precache lists are hand-edited because their build output has
+stable filenames, this app's Vite output is content-hashed per build, so the
+build itself is the only thing that reliably knows the current file list.
+
+Because the cache name and precache list live inside `sw.js`'s own bytes,
+every build that changes any output file also changes `sw.js` itself — which
+is what makes the browser notice a new service worker is available. A
+service worker with a separately-fetched manifest but static `sw.js` bytes
+risks the browser never registering a new version at all.
+
+Install (`caches.addAll`) is atomic: if any listed file 404s, the whole
+install fails and the previous, fully-cached service worker keeps serving
+until the next successful build. `activate` deletes every cache that isn't
+the current version. Fetch handling is network-first for navigations
+(cached `index.html` is only the offline fallback) and cache-first for
+everything else, since hashed asset URLs never change content.
+
+To change the caching *logic* (not the file list), edit
+`scripts/generate-sw.mjs`'s template — `sw.js` itself is generated output,
+never edited by hand.
+
 ## Getting back to the other games
 
 The `.kmp-bar` sits at the top of the screen on every view, so swapping games is
